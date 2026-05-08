@@ -1,0 +1,26 @@
+{
+  "name": "fluister",
+  "version": "1.0.0",
+  "description": "ASMR Video Sanctuary - A relaxing desktop app for your ASMR collection",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npm run build-frontend && tauri dev",
+    "build": "npm run build-frontend && tauri build && npm run copy-frontend",
+    "build-frontend": "node scripts/build-frontend.js",
+    "copy-frontend": "node scripts/copy-frontend.js",
+    "tauri": "tauri"
+  },
+  "keywords": ["asmr", "video", "desktop", "tauri"],
+  "author": "Fluister",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-fs": "^2",
+    "@tauri-apps/plugin-shell": "^2"
+  }
+}

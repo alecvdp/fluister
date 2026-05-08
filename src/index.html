@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluister — ASMR Sanctuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%231c2029'/><circle cx='50' cy='45' r='25' fill='%232a3142'/><circle cx='50' cy='40' r='15' fill='%233d4559'/></svg>">
+</head>
+<body>
+    <!-- Rain Animation -->
+    <div class="rain-container" id="rainContainer"></div>
+
+    <!-- Cloud Layers -->
+    <div class="clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- Grain Overlay -->
+    <div class="grain"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" fill="#141820" stroke="#2a3142" stroke-width="2"/>
+                        <ellipse cx="24" cy="20" rx="12" ry="8" fill="#2a3142"/>
+                        <ellipse cx="20" cy="18" rx="6" ry="4" fill="#3d4559"/>
+                        <ellipse cx="28" cy="22" rx="5" ry="3" fill="#3d4559"/>
+                        <path d="M18 32 Q24 36 30 32" stroke="#6b7a99" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+                        <circle cx="16" cy="14" r="1.5" fill="#8fa4c4" opacity="0.6"/>
+                        <circle cx="28" cy="16" r="1" fill="#8fa4c4" opacity="0.4"/>
+                    </svg>
+                </div>
+                <h1>Fluister</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="importBtn" title="Import local video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </button>
+                <button class="add-btn" id="addBtn" title="Add YouTube video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Categories -->
+        <div class="categories" id="categories">
+            <button class="category-pill active" data-category="all">All</button>
+            <button class="category-pill" data-category="whispering">Whispering</button>
+            <button class="category-pill" data-category="tapping">Tapping</button>
+            <button class="category-pill" data-category="scratching">Scratching</button>
+            <button class="category-pill" data-category="nature">Nature</button>
+            <button class="category-pill" data-category="roleplay">Roleplay</button>
+            <button class="category-pill" data-category="sounds">Sounds</button>
+            <button class="category-pill" data-category="other">Other</button>
+        </div>
+
+        <!-- Library Tools -->
+        <section class="library-tools" aria-label="Collection tools">
+            <label class="search-shell" for="searchInput">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="searchInput" placeholder="Find a whisper, trigger, or note..." autocomplete="off">
+            </label>
+            <p class="collection-count" id="collectionCount">Warming the room...</p>
+        </section>
+
+        <!-- Video Grid -->
+        <div class="video-grid" id="videoGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="70" rx="40" ry="25" fill="#2a3142" opacity="0.5"/>
+                    <ellipse cx="45" cy="65" rx="20" ry="12" fill="#3d4559" opacity="0.6"/>
+                    <ellipse cx="75" cy="68" rx="18" ry="10" fill="#3d4559" opacity="0.5"/>
+                    <ellipse cx="60" cy="55" rx="25" ry="15" fill="#2a3142" opacity="0.7"/>
+                    <ellipse cx="50" cy="52" rx="12" ry="8" fill="#3d4559" opacity="0.6"/>
+                    <ellipse cx="70" cy="56" rx="10" ry="6" fill="#3d4559" opacity="0.5"/>
+                    <circle cx="35" cy="45" r="3" fill="#8fa4c4" opacity="0.4"/>
+                    <circle cx="55" cy="40" r="2" fill="#8fa4c4" opacity="0.3"/>
+                    <circle cx="80" cy="48" r="2.5" fill="#8fa4c4" opacity="0.35"/>
+                </svg>
+            </div>
+            <h2>Your sanctuary awaits</h2>
+            <p>Add your first ASMR video to begin your collection. Let the whispers begin...</p>
+        </div>
+    </main>
+
+    <!-- Add YouTube Video Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Add YouTube Video</h2>
+                <button class="modal-close" id="closeAddModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="addVideoForm">
+                <div class="form-group">
+                    <label class="form-label" for="videoUrl">YouTube URL</label>
+                    <input type="url" class="form-input" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." required>
+                    <p class="form-error" id="urlError">Please enter a valid YouTube URL</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoTitle">Title</label>
+                    <input type="text" class="form-input" id="videoTitle" placeholder="Gentle rain on window..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoCategory">Category</label>
+                    <select class="form-select" id="videoCategory">
+                        <option value="whispering">Whispering</option>
+                        <option value="tapping">Tapping</option>
+                        <option value="scratching">Scratching</option>
+                        <option value="nature">Nature</option>
+                        <option value="roleplay">Roleplay</option>
+                        <option value="sounds">Sounds</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="videoNotes">Notes (optional)</label>
+                    <textarea class="form-textarea" id="videoNotes" placeholder="Any thoughts about this video..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAdd">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Local Video Modal -->
+    <div class="modal-overlay" id="importModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Import Local Video</h2>
+                <button class="modal-close" id="closeImportModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="importVideoForm">
+                <div class="form-group">
+                    <label class="form-label" for="importFile">Video File</label>
+                    <div class="file-input-wrapper" id="fileDropZone">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Click to select or drag video file here</p>
+                        <p class="file-hint">MP4, MKV, WebM, MOV supported</p>
+                        <input type="file" id="importFile" accept="video/*" style="display: none;">
+                    </div>
+                    <p class="form-hint" id="selectedFileName"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="importTitle">Title</label>
+                    <input type="text" class="form-input" id="importTitle" placeholder="My ASMR recording..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="importCategory">Category</label>
+                    <select class="form-select" id="importCategory">
+                        <option value="whispering">Whispering</option>
+                        <option value="tapping">Tapping</option>
+                        <option value="scratching">Scratching</option>
+                        <option value="nature">Nature</option>
+                        <option value="roleplay">Roleplay</option>
+                        <option value="sounds">Sounds</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="importNotes">Notes (optional)</label>
+                    <textarea class="form-textarea" id="importNotes" placeholder="Any notes about this video..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelImport">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Import Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="modal-overlay" id="videoModal">
+        <div class="modal video-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Now Playing</h2>
+                <div class="modal-header-actions">
+                    <button class="btn-quiet" id="focusModeBtn" type="button" aria-pressed="false">Quiet view</button>
+                <button class="modal-close" id="closeVideoModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                </div>
+            </div>
+            <div class="video-embed" id="videoEmbed">
+                <!-- YouTube embed or local video player will be inserted here -->
+            </div>
+            <div class="video-modal-info">
+                <h2 id="modalVideoTitle"></h2>
+                <div class="video-modal-meta">
+                    <span class="video-modal-badge" id="modalSourceType">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sourceIcon"></svg>
+                        <span id="sourceLabel"></span>
+                    </span>
+                    <span class="video-modal-category" id="modalVideoCategory"></span>
+                    <span class="video-modal-date" id="modalVideoDate"></span>
+                </div>
+                <p class="video-modal-notes" id="modalVideoNotes"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
